@@ -1,0 +1,67 @@
+{
+  "name": "seeli-mcp",
+  "version": "0.1.0",
+  "mcpName": "io.github.hongcsd/seeli-mcp",
+  "description": "Official lightweight MCP server & CLI for Seeli.ai multi-model AI video, image & voiceover generation.",
+  "license": "MIT",
+  "author": "Seeli.ai <support@seeli.ai>",
+  "homepage": "https://seeli.ai/developers",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hongcsd/seeli-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hongcsd/seeli-mcp/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "seeli-mcp": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "server.json"
+  ],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "seeli",
+    "seeli-ai",
+    "ai-video",
+    "ai-image",
+    "tts",
+    "seedance",
+    "happywan",
+    "minimax",
+    "nano-banana",
+    "seedream",
+    "qwen-image",
+    "cli"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node --input-type=module -e \"import { chmodSync } from 'node:fs'; chmodSync('dist/cli.js', 0o755)\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json --noEmit",
+    "test": "npm run build && tsc -p tsconfig.test.json && node --test test-dist/test/*.test.js",
+    "prepublishOnly": "npm test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.27.1",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3"
+  }
+}
